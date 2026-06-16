@@ -77,7 +77,7 @@ export default function App() {
     }
   };
 
-  // POST SUBMIT: Feature 1 - Route Incident Logger
+  // UPDATED POST SUBMIT: Feature 1 - Route Incident Logger
   const uploadIncidentReport = async (e) => {
     e.preventDefault();
     if (!vehicleId || !incidentFile) return alert("Enter Vehicle ID and attach media payload!");
@@ -86,7 +86,7 @@ export default function App() {
     try {
       const b64Str = await processFileToBase64(incidentFile);
       const res = await fetch(API_URL, {
-        method: "POST",
+        method: "POST", // Updated to POST
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "REPORT_INCIDENT",
@@ -96,7 +96,9 @@ export default function App() {
           imageData: b64Str
         })
       });
+      
       if (!res.ok) throw new Error("AWS Server rejected payload stream integration link");
+      
       pushLog(`🎉 Incident metadata & image written to AWS S3 & DynamoDB!`);
       setVehicleId(""); setIncidentFile(null); setIncidentPreview(null);
     } catch (err) {
@@ -104,7 +106,7 @@ export default function App() {
     }
   };
 
-  // POST SUBMIT: Feature 2 - Driver Verification Check-in
+  // UPDATED POST SUBMIT: Feature 2 - Driver Verification Check-in
   const executeDriverCheckIn = async (e) => {
     e.preventDefault();
     if (!driverId || !driverFile) return alert("Provide credentials and biometric snap confirmation!");
@@ -113,7 +115,7 @@ export default function App() {
     try {
       const b64Str = await processFileToBase64(driverFile);
       const res = await fetch(API_URL, {
-        method: "POST",
+        method: "POST", // Updated to POST
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "VERIFY_DRIVER",
@@ -123,7 +125,9 @@ export default function App() {
           imageData: b64Str
         })
       });
+      
       if (!res.ok) throw new Error("Biometric gateway validation channel rejected handshake");
+      
       pushLog(`🎉 Driver [${driverName}] check-in logged to AWS DynamoDB successfully!`);
       setDriverId(""); setDriverName(""); setDriverFile(null);
     } catch (err) {
